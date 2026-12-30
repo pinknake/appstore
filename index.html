@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f8fc">
+<meta name="description" content="BharatVerse — discover apps, play games and explore useful free online tools.">
+<title>BharatVerse — Apps, Games & Tools</title>
+
+<style>
+:root{
+  --bg:#f6f8fc;
+  --surface:#fff;
+  --soft:#f0f3f9;
+  --text:#19243a;
+  --muted:#77839a;
+  --primary:#e04435;
+  --primary-light:#fff0ed;
+  --border:#e6eaf1;
+  --green:#159b68;
+  --shadow:0 8px 28px rgba(30,45,75,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,system-ui,-apple-system,Arial,sans-serif;
+}
+button,input,select,textarea{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:3px solid #e0443560;outline-offset:2px
+}
+.topbar{
+  height:70px;padding:0 5%;display:flex;align-items:center;
+  justify-content:space-between;background:#ffffffed;
+  border-bottom:1px solid var(--border);position:sticky;top:0;
+  z-index:50;backdrop-filter:blur(15px)
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px}
+.brand-logo{
+  width:42px;height:42px;border-radius:14px;
+  display:grid;place-items:center;color:white;font-size:22px;
+  background:linear-gradient(135deg,#df3c35,#ff9065);
+  box-shadow:0 5px 15px #e0443530
+}
+.brand span{color:var(--primary)}
+.top-actions{display:flex;align-items:center;gap:9px}
+.top-link,.icon-btn{
+  border:1px solid var(--border);background:var(--soft);
+  padding:10px 14px;border-radius:11px;font-weight:750;font-size:12px
+}
+.icon-btn{width:40px;height:40px;padding:0;font-size:17px}
+.mobile-menu{display:none}
+.navbar{
+  background:white;border-bottom:1px solid var(--border);
+  position:sticky;top:70px;z-index:40;overflow-x:auto;
+  scrollbar-width:none
+}
+.navbar::-webkit-scrollbar{display:none}
+.nav-inner{
+  max-width:1250px;margin:auto;padding:0 5%;
+  display:flex;gap:7px;min-width:max-content
+}
+.nav-item{
+  padding:15px 16px;border:0;background:transparent;
+  color:var(--muted);font-size:12px;font-weight:800;
+  border-bottom:3px solid transparent
+}
+.nav-item.active{color:var(--primary);border-bottom-color:var(--primary)}
+.hero-wrap{padding:25px 5% 0}
+.hero{
+  max-width:1300px;margin:auto;position:relative;overflow:hidden;
+  border-radius:25px;padding:52px 6%;color:white;
+  background:
+    radial-gradient(circle at 85% 20%,#ffbd9550,transparent 28%),
+    radial-gradient(circle at 80% 100%,#701b3b70,transparent 35%),
+    linear-gradient(120deg,#762039,#d93638 58%,#ff795c)
+}
+.hero:after{
+  content:"✦";position:absolute;right:12%;top:10%;
+  font-size:190px;color:#ffffff12;line-height:1
+}
+.hero-content{position:relative;z-index:2;max-width:650px}
+.eyebrow{
+  display:inline-block;padding:8px 12px;border-radius:30px;
+  border:1px solid #ffffff45;background:#ffffff18;
+  font-size:10px;font-weight:850;letter-spacing:1.3px
+}
+.hero h1{font-size:clamp(35px,5vw,57px);line-height:1.08;letter-spacing:-2px;margin:18px 0 13px}
+.hero p{max-width:510px;font-size:14px;line-height:1.8;opacity:.92;margin:0}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
+.hero-btn{
+  display:inline-flex;padding:12px 17px;border-radius:11px;
+  background:white;color:#b72c35;font-size:12px;font-weight:850
+}
+.hero-btn.alt{background:#ffffff18;border:1px solid #ffffff55;color:white}
+.container{width:90%;max-width:1200px;margin:38px auto 55px}
+.section{margin:0 0 52px;scroll-margin-top:125px}
+.section-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:12px;margin-bottom:18px
+}
+.kicker{font-size:10px;color:var(--primary);font-weight:900;letter-spacing:1.5px;text-transform:uppercase}
+.section-head h2{font-size:26px;letter-spacing:-.7px;margin:5px 0}
+.section-head p{color:var(--muted);font-size:12px;margin:0;line-height:1.6}
+.count-pill{
+  padding:8px 12px;border:1px solid var(--border);
+  background:white;color:var(--muted);border-radius:30px;
+  font-size:11px;font-weight:800;white-space:nowrap
+}
+.quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.quick-card{
+  display:flex;align-items:center;gap:12px;padding:15px;
+  background:white;border:1px solid var(--border);
+  border-radius:15px;transition:.2s;cursor:pointer
+}
+.quick-card:hover,.tool-card:hover,.game-card:hover{
+  transform:translateY(-3px);border-color:#e0443560;
+  box-shadow:var(--shadow)
+}
+.quick-icon{
+  width:43px;height:43px;flex-shrink:0;display:grid;
+  place-items:center;border-radius:13px;background:var(--primary-light);
+  font-size:21px
+}
+.quick-card strong{font-size:12px;display:block}
+.quick-card small{font-size:10px;color:var(--muted)}
+.toolbar{display:flex;gap:10px;margin:20px 0 14px}
+.search-wrap{flex:1;position:relative;min-width:0}
+.search-wrap span{position:absolute;left:15px;top:14px;color:var(--muted)}
+.search-wrap input,.select{
+  height:47px;width:100%;border:1px solid var(--border);
+  border-radius:12px;background:white;color:var(--text);
+  padding:0 14px;outline:none
+}
+.search-wrap input{padding-left:42px}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:3px 0 16px;scrollbar-width:none}
+.categories::-webkit-scrollbar{display:none}
+.category{
+  flex-shrink:0;border:1px solid var(--border);background:white;
+  color:var(--muted);border-radius:25px;padding:9px 14px;
+  font-size:11px;font-weight:800
+}
+.category.active{background:var(--primary);border-color:var(--primary);color:white}
+.app-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:15px}
+.app-card{
+  display:flex;flex-direction:column;min-width:0;padding:16px;
+  background:white;border:1px solid var(--border);
+  border-radius:17px;box-shadow:var(--shadow)
+}
+.app-top{display:flex;align-items:center;gap:11px}
+.app-icon{
+  width:57px;height:57px;border-radius:15px;object-fit:cover;
+  background:var(--soft);border:1px solid var(--border);flex-shrink:0
+}
+.app-info{min-width:0}
+.app-info h3{font-size:14px;margin:0 0 5px;overflow-wrap:anywhere}
+.app-category{
+  display:inline-block;color:var(--primary);background:var(--primary-light);
+  padding:4px 7px;border-radius:5px;font-size:9px;font-weight:850
+}
+.app-desc{font-size:11px;color:var(--muted);line-height:1.7;margin:14px 0;min-height:55px}
+.app-meta{font-size:10px;color:var(--muted);border-top:1px solid var(--border);padding-top:10px;margin-top:auto;overflow-wrap:anywhere}
+.app-actions{display:flex;gap:7px;margin-top:12px}
+.action{
+  border:0;border-radius:9px;padding:10px 11px;
+  font-size:10px;font-weight:850;text-align:center
+}
+.install{flex:1;background:var(--primary);color:white}
+.install:disabled{opacity:.45;cursor:not-allowed}
+.details{background:var(--soft);color:var(--text)}
+.share{background:var(--soft);color:var(--text)}
+.empty{
+  grid-column:1/-1;text-align:center;padding:35px 15px;
+  background:white;border:1px solid var(--border);
+  border-radius:16px;color:var(--muted);font-size:12px
+}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tool-card,.game-card{
+  background:white;border:1px solid var(--border);border-radius:17px;
+  padding:17px;cursor:pointer;transition:.2s;text-align:left;
+  color:var(--text);min-width:0
+}
+.tool-icon,.game-icon{
+  width:48px;height:48px;border-radius:14px;
+  display:grid;place-items:center;background:var(--soft);
+  font-size:24px;margin-bottom:13px
+}
+.tool-card h3,.game-card h3{font-size:13px;margin:0 0 5px}
+.tool-card p,.game-card p{font-size:10px;color:var(--muted);line-height:1.5;margin:0}
+.game-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.game-card{display:block;width:100%}
+.notes-panel,.tool-panel,.game-panel{
+  background:white;border:1px solid var(--border);
+  border-radius:19px;padding:20px;box-shadow:var(--shadow)
+}
+.panel-title{font-size:16px;font-weight:900;margin:0 0 7px}
+.panel-sub{font-size:11px;color:var(--muted);margin:0 0 16px;line-height:1.6}
+.form-control{
+  width:100%;border:1px solid var(--border);border-radius:10px;
+  background:#fff;color:var(--text);padding:12px;
+  outline:none;font-size:13px
+}
+textarea.form-control{resize:vertical;min-height:110px}
+.form-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}
+.btn{
+  border:0;background:var(--primary);color:white;border-radius:10px;
+  padding:11px 15px;font-size:11px;font-weight:850
+}
+.btn.secondary{background:var(--soft);color:var(--text)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.note-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:16px}
+.note{
+  background:#fffdf6;border:1px solid #f0e8d3;border-radius:12px;
+  padding:13px;min-width:0
+}
+.note h4{font-size:12px;margin:0 0 7px;overflow-wrap:anywhere}
+.note p{font-size:11px;line-height:1.6;color:#657086;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 12px}
+.note-actions{display:flex;gap:6px}
+.note-actions button{font-size:10px;padding:6px 9px;border:0;border-radius:7px;background:#f1eee5}
+.tool-panel[hidden],.game-panel[hidden]{display:none}
+.panel-result{
+  margin-top:13px;padding:13px;border-radius:11px;
+  background:var(--soft);font-size:13px;line-height:1.6;
+  overflow-wrap:anywhere
+}
+.qr-output{margin-top:15px;display:flex;justify-content:center;min-height:10px}
+.qr-output canvas,.qr-output img{max-width:100%;height:auto}
+.camera-box{width:100%;max-width:400px;margin:12px auto;overflow:hidden;border-radius:12px;background:#111}
+.camera-box video{width:100%;display:block}
+.game-board{display:grid;gap:7px;max-width:340px;margin:15px auto}
+.ttt-board{grid-template-columns:repeat(3,1fr)}
+.game-cell{
+  aspect-ratio:1;border:1px solid var(--border);border-radius:12px;
+  background:var(--soft);font-size:30px;font-weight:900;color:var(--primary)
+}
+.snake-board{display:block;width:100%;max-width:340px;height:auto;margin:12px auto;background:#15243a;border-radius:12px;touch-action:none}
+.game-status{text-align:center;font-size:12px;font-weight:800;margin:10px}
+.game-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.number-board{grid-template-columns:repeat(4,1fr);max-width:340px;margin:15px auto}
+.number-cell{
+  aspect-ratio:1;border-radius:9px;background:#edf0f5;
+  display:grid;place-items:center;font-weight:900;font-size:20px
+}
+.memory-board{grid-template-columns:repeat(4,1fr);max-width:340px;margin:15px auto}
+.memory-cell{
+  aspect-ratio:1;border:0;border-radius:10px;background:#e9edf5;
+  font-size:22px;font-weight:800
+}
+.memory-cell.open{background:#fff0ed}
+.bottom-banner{
+  padding:25px;border:1px solid var(--border);border-radius:18px;
+  background:linear-gradient(120deg,#fff,#f3f5fa);
+  display:flex;justify-content:space-between;align-items:center;gap:15px
+}
+.bottom-banner h3{font-size:17px;margin:0 0 6px}
+.bottom-banner p{font-size:11px;color:var(--muted);margin:0;line-height:1.6}
+.bottom-banner a{padding:12px 15px;border-radius:10px;background:var(--primary);color:white;font-size:11px;font-weight:850;white-space:nowrap}
+footer{
+  padding:28px 5%;text-align:center;background:white;
+  border-top:1px solid var(--border);font-size:11px;
+  color:var(--muted);line-height:2
+}
+footer strong{font-size:15px;color:var(--text)}
+footer a{color:var(--primary);font-weight:800}
+footer .links{margin:8px}
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);
+  opacity:0;pointer-events:none;background:#19243a;color:white;
+  border-radius:10px;padding:11px 16px;font-size:12px;z-index:100;
+  transition:.2s;max-width:90%;text-align:center
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px){
+  .quick-grid{grid-template-columns:repeat(2,1fr)}
+  .feature-grid,.game-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .topbar{height:62px;padding:0 4%}
+  .brand{font-size:17px}.brand-logo{width:37px;height:37px}
+  .top-link{display:none}
+  .navbar{top:62px}
+  .nav-inner{padding:0 3%;gap:0}
+  .nav-item{padding:14px 12px;font-size:11px}
+  .hero-wrap{padding:15px 4% 0}
+  .hero{padding:34px 23px;border-radius:20px}
+  .hero h1{font-size:37px}
+  .hero p{font-size:12px;max-width:85%}
+  .hero:after{font-size:115px;right:3%;top:48%}
+  .container{width:92%;margin:28px auto 40px}
+  .section{margin-bottom:40px}
+  .section-head h2{font-size:22px}
+  .section-head p{font-size:11px}
+  .quick-grid{gap:8px}
+  .quick-card{padding:11px;gap:9px}
+  .quick-icon{width:37px;height:37px;font-size:18px}
+  .quick-card strong{font-size:11px}
+  .quick-card small{font-size:9px}
+  .toolbar{flex-wrap:wrap}
+  .search-wrap{flex-basis:100%}
+  .app-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .app-card{padding:11px;border-radius:14px}
+  .app-icon{width:43px;height:43px;border-radius:11px}
+  .app-info h3{font-size:11px}
+  .app-category{font-size:8px}
+  .app-desc{font-size:9px;min-height:72px;margin:11px 0}
+  .app-meta{font-size:8px}
+  .action{font-size:9px;padding:9px 5px}
+  .app-actions{gap:4px}
+  .feature-grid,.game-grid{gap:9px}
+  .tool-card,.game-card{padding:13px}
+  .tool-card h3,.game-card h3{font-size:12px}
+  .tool-card p,.game-card p{font-size:9px}
+  .bottom-banner{align-items:flex-start;flex-direction:column;padding:20px}
+  .bottom-banner a{width:100%;text-align:center}
+  .notes-panel,.tool-panel,.game-panel{padding:14px}
+}
+@media(max-width:350px){
+  .app-grid{grid-template-columns:1fr}
+}
+</style>
+
+<!-- QR generator library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#">
+    <div class="brand-logo">🇮🇳</div>
+    <div>Bharat<span>Verse</span></div>
+  </a>
+  <div class="top-actions">
+    <a class="top-link" href="submit5.html">Submit an App +</a>
+    <button class="icon-btn" id="shareStore" aria-label="Share BharatVerse">↗</button>
+  </div>
+</header>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <button class="nav-item active" data-target="home">Home</button>
+    <button class="nav-item" data-target="apps">Apps</button>
+    <button class="nav-item" data-target="games">Games</button>
+    <button class="nav-item" data-target="tools">Tools</button>
+    <button class="nav-item" data-target="notes">Notes</button>
+  </div>
+</nav>
+
+<section class="hero-wrap" id="home">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">✦ YOUR DIGITAL DISCOVERY HUB</div>
+      <h1>Discover Apps.<br>Play. Create. Explore.</h1>
+      <p>
+        Explore useful applications, enjoy mini games and use
+        everyday digital tools — all in one place.
+      </p>
+      <div class="hero-actions">
+        <a class="hero-btn" href="#apps">Explore Apps →</a>
+        <a class="hero-btn alt" href="#tools">Explore Tools</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+
+<section class="section">
+  <div class="section-head">
+    <div>
+      <div class="kicker">Quick access</div>
+      <h2>Explore BharatVerse</h2>
+      <p>Choose what you want to discover today.</p>
+    </div>
+  </div>
+  <div class="quick-grid">
+    <div class="quick-card" data-go="apps">
+      <div class="quick-icon">📱</div>
+      <div><strong>Apps Marketplace</strong><small>Discover applications</small></div>
+    </div>
+    <div class="quick-card" data-go="games">
+      <div class="quick-icon">🎮</div>
+      <div><strong>Games Zone</strong><small>Play mini games</small></div>
+    </div>
+    <div class="quick-card" data-go="tools">
+      <div class="quick-icon">🧰</div>
+      <div><strong>Useful Tools</strong><small>Everyday utilities</small></div>
+    </div>
+    <div class="quick-card" data-go="notes">
+      <div class="quick-icon">📝</div>
+      <div><strong>Quick Notes</strong><small>Save your thoughts</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="apps">
+  <div class="section-head">
+    <div>
+      <div class="kicker">Discover the collection</div>
+      <h2>Apps Marketplace</h2>
+      <p>Applications approved for the BharatVerse community.</p>
+    </div>
+    <span class="count-pill" id="appCount">Loading...</span>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <span>⌕</span>
+      <input id="searchInput" type="search" placeholder="Search apps, developers, categories..." autocomplete="off">
+    </div>
+    <select class="select" id="sortSelect" style="width:auto">
+      <option value="default">Default order</option>
+      <option value="az">Name: A–Z</option>
+      <option value="za">Name: Z–A</option>
+    </select>
+  </div>
+  <div class="categories" id="categories">
+    <button class="category active" data-category="all">All Apps</button>
+  </div>
+  <div class="app-grid" id="appGrid">
+    <div class="empty">Connecting to BharatVerse...</div>
+  </div>
+
+  <div class="bottom-banner" style="margin-top:24px">
+    <div>
+      <h3>Are you an app creator?</h3>
+      <p>Submit your application for review and share it with the community.</p>
+    </div>
+    <a href="submit5.html">Submit Your App →</a>
+  </div>
+</section>
+
+<section class="section" id="games">
+  <div class="section-head">
+    <div>
+      <div class="kicker">Take a break</div>
+      <h2>Games Zone</h2>
+      <p>Simple browser games. No installation required.</p>
+    </div>
+  </div>
+
+  <div class="game-grid">
+    <button class="game-card" data-game="ttt">
+      <div class="game-icon">⭕</div>
+      <h3>Tic Tac Toe</h3><p>Challenge yourself or a friend.</p>
+    </button>
+    <button class="game-card" data-game="snake">
+      <div class="game-icon">🐍</div>
+      <h3>Snake Game</h3><p>Collect food and grow your snake.</p>
+    </button>
+    <button class="game-card" data-game="2048">
+      <div class="game-icon">🔢</div>
+      <h3>2048 Puzzle</h3><p>Combine matching numbers.</p>
+    </button>
+    <button class="game-card" data-game="memory">
+      <div class="game-icon">🧠</div>
+      <h3>Memory Match</h3><p>Find matching emoji pairs.</p>
+    </button>
+  </div>
+
+  <div class="game-panel" id="gamePanel" hidden style="margin-top:16px">
+    <div class="section-head">
+      <div><div class="kicker">Now playing</div><h2 id="gameTitle">Game</h2></div>
+      <button class="btn secondary" id="closeGame">Close ✕</button>
+    </div>
+
+    <div id="tttGame" hidden>
+      <p class="game-status" id="tttStatus">X's turn</p>
+      <div class="game-board ttt-board" id="tttBoard"></div>
+      <div class="game-controls"><button class="btn" id="tttReset">Restart</button></div>
+    </div>
+
+    <div id="snakeGame" hidden>
+      <p class="game-status" id="snakeStatus">Score: 0</p>
+      <canvas class="snake-board" id="snakeCanvas" width="340" height="340"></canvas>
+      <div class="game-controls">
+        <button class="btn secondary" data-dir="up">↑</button>
+        <button class="btn secondary" data-dir="left">←</button>
+        <button class="btn secondary" data-dir="down">↓</button>
+        <button class="btn secondary" data-dir="right">→</button>
+        <button class="btn" id="snakeStart">Start / Restart</button>
+      </div>
+      <p class="panel-sub" style="text-align:center">Use arrow keys or buttons to move.</p>
+    </div>
+
+    <div id="2048Game" hidden>
+      <p class="game-status" id="puzzleStatus">Score: 0</p>
+      <div class="game-board number-board" id="puzzleBoard"></div>
+      <div class="game-controls"><button class="btn" id="puzzleReset">New Game</button></div>
+      <p class="panel-sub" style="text-align:center">Swipe or use arrow keys to move tiles.</p>
+    </div>
+
+    <div id="memoryGame" hidden>
+      <p class="game-status" id="memoryStatus">Find all matching pairs.</p>
+      <div class="game-board memory-board" id="memoryBoard"></div>
+      <div class="game-controls"><button class="btn" id="memoryReset">Restart</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="tools">
+  <div class="section-head">
+    <div>
+      <div class="kicker">Everyday utilities</div>
+      <h2>Useful Tools</h2>
+      <p>Helpful utilities that run in your browser.</p>
+    </div>
+  </div>
+
+  <div class="feature-grid">
+    <button class="tool-card" data-tool="qr">
+      <div class="tool-icon">▦</div><h3>QR Scanner & Generator</h3><p>Scan a QR code or create your own.</p>
+    </button>
+    <button class="tool-card" data-tool="calculator">
+      <div class="tool-icon">🧮</div><h3>Calculator</h3><p>Perform everyday calculations.</p>
+    </button>
+    <button class="tool-card" data-tool="unit">
+      <div class="tool-icon">📏</div><h3>Unit Converter</h3><p>Convert length, weight and temperature.</p>
+    </button>
+    <button class="tool-card" data-tool="age">
+      <div class="tool-icon">🎂</div><h3>Age Calculator</h3><p>Calculate age from a date of birth.</p>
+    </button>
+    <button class="tool-card" data-tool="percentage">
+      <div class="tool-icon">％</div><h3>Percentage Calculator</h3><p>Calculate percentage values.</p>
+    </button>
+    <button class="tool-card" data-tool="timer">
+      <div class="tool-icon">⏱️</div><h3>Stopwatch & Timer</h3><p>Track time with a simple timer.</p>
+    </button>
+    <button class="tool-card" data-tool="text">
+      <div class="tool-icon">🔤</div><h3>Text Converter</h3><p>Change text case and copy text.</p>
+    </button>
+    <button class="tool-card" data-tool="password">
+      <div class="tool-icon">🔐</div><h3>Password Generator</h3><p>Create random strong passwords.</p>
+    </button>
+  </div>
+
+  <div class="tool-panel" id="toolPanel" hidden style="margin-top:16px">
+    <div class="section-head">
+      <div><div class="kicker">BharatVerse utility</div><h2 id="toolTitle">Tool</h2></div>
+      <button class="btn secondary" id="closeTool">Close ✕</button>
+    </div>
+
+    <div id="qrTool" hidden>
+      <p class="panel-sub">Create a QR code or scan one using your device camera. Camera access requires HTTPS and permission.</p>
+      <label class="panel-sub">Text or URL to turn into QR</label>
+      <input class="form-control" id="qrText" placeholder="Enter text or website URL">
+      <div class="form-row">
+        <button class="btn" id="makeQR">Generate QR</button>
+        <button class="btn secondary" id="downloadQR">Download QR</button>
+      </div>
+      <div class="qr-output" id="qrOutput"></div>
+      <hr style="border:0;border-top:1px solid var(--border);margin:20px 0">
+      <button class="btn" id="startScan">Start Camera Scanner</button>
+      <button class="btn secondary" id="stopScan">Stop Camera</button>
+      <div class="camera-box"><video id="qrVideo" playsinline hidden></video></div>
+      <div class="panel-result" id="scanResult">Scanner is stopped.</div>
+    </div>
+
+    <div id="calculatorTool" hidden>
+      <input class="form-control" id="calcDisplay" placeholder="Example: (25 + 5) * 2" inputmode="decimal">
+      <div class="form-row">
+        <button class="btn" id="calcRun">Calculate</button>
+        <button class="btn secondary" id="calcClear">Clear</button>
+      </div>
+      <div class="panel-result" id="calcResult">Enter an expression to calculate.</div>
+    </div>
+
+    <div id="unitTool" hidden>
+      <label class="panel-sub">Conversion type</label>
+      <select class="form-control" id="unitType">
+        <option value="length">Length</option><option value="weight">Weight</option>
+        <option value="temperature">Temperature</option>
+      </select>
+      <div class="form-row">
+        <input class="form-control" id="unitValue" type="number" placeholder="Value" style="flex:1;min-width:90px">
+        <select class="form-control" id="unitFrom" style="flex:1;min-width:90px"></select>
+        <select class="form-control" id="unitTo" style="flex:1;min-width:90px"></select>
+      </div>
+      <div class="form-row"><button class="btn" id="convertUnit">Convert</button></div>
+      <div class="panel-result" id="unitResult">Your result will appear here.</div>
+    </div>
+
+    <div id="ageTool" hidden>
+      <label class="panel-sub">Date of birth</label>
+      <input class="form-control" type="date" id="birthDate">
+      <div class="form-row"><button class="btn" id="calculateAge">Calculate Age</button></div>
+      <div class="panel-result" id="ageResult">Select your date of birth.</div>
+    </div>
+
+    <div id="percentageTool" hidden>
+      <p class="panel-sub">Find what percentage one number is of another.</p>
+      <div class="form-row">
+        <input class="form-control" type="number" id="percentPart" placeholder="Part" style="flex:1;min-width:100px">
+        <input class="form-control" type="number" id="percentTotal" placeholder="Total" style="flex:1;min-width:100px">
+      </div>
+      <div class="form-row"><button class="btn" id="calculatePercent">Calculate</button></div>
+      <div class="panel-result" id="percentResult">Enter both values.</div>
+    </div>
+
+    <div id="timerTool" hidden>
+      <div class="panel-result" id="stopwatchDisplay" style="font-size:26px;text-align:center;font-weight:900">00:00:00</div>
+      <div class="game-controls">
+        <button class="btn" id="swStart">Start</button>
+        <button class="btn secondary" id="swPause">Pause</button>
+        <button class="btn secondary" id="swReset">Reset</button>
+      </div>
+    </div>
+
+    <div id="textTool" hidden>
+      <textarea class="form-control" id="textInput" placeholder="Type or paste your text here..."></textarea>
+      <div class="form-row">
+        <button class="btn secondary" data-case="upper">UPPERCASE</button>
+        <button class="btn secondary" data-case="lower">lowercase</button>
+        <button class="btn secondary" data-case="title">Title Case</button>
+        <button class="btn secondary" data-case="clear">Clear</button>
+      </div>
+      <div class="form-row"><button class="btn" id="copyText">Copy Text</button></div>
+    </div>
+
+    <div id="passwordTool" hidden>
+      <label class="panel-sub">Password length</label>
+      <input class="form-control" id="passwordLength" type="number" min="8" max="64" value="16">
+      <div class="form-row">
+        <button class="btn" id="generatePassword">Generate Password</button>
+        <button class="btn secondary" id="copyPassword">Copy</button>
+      </div>
+      <input class="form-control" id="passwordOutput" readonly style="margin-top:12px">
+    </div>
+  </div>
+</section>
+
+<section class="section" id="notes">
+  <div class="section-head">
+    <div>
+      <div class="kicker">Your personal space</div>
+      <h2>Quick Notes</h2>
+      <p>Your notes are saved locally in this browser on this device.</p>
+    </div>
+    <span class="count-pill" id="noteCount">0 Notes</span>
+  </div>
+
+  <div class="notes-panel">
+    <div class="panel-title" id="noteFormTitle">Create a Note</div>
+    <p class="panel-sub">Notes are not uploaded to Firebase. Clearing browser data may remove them.</p>
+    <input class="form-control" id="noteTitle" maxlength="100" placeholder="Note title">
+    <textarea class="form-control" id="noteBody" maxlength="10000" placeholder="Write your note..." style="margin-top:9px"></textarea>
+    <div class="form-row">
+      <button class="btn" id="saveNote">Save Note</button>
+      <button class="btn secondary" id="cancelEdit" hidden>Cancel Edit</button>
+    </div>
+    <div class="note-list" id="noteList"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>🇮🇳 BharatVerse</strong><br>
+  Apps · Games · Useful Tools
+  <div class="links">
+    <a href="submit5.html">Submit App</a> ·
+    <a href="myapp3.html">My Apps</a>
+  </div>
+  © <span id="year"></span> BharatVerse. All rights reserved.
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
+import {getDatabase,ref,onValue}
+from "https://www.gstatic.com/firebasejs/11.9.1/firebase-database.js";
+
+const firebaseConfig={
+  apiKey:"AIzaSyDN-rSO9m0uC3L8b4y0X3rEcc_WdMuhVSdQ",
+  authDomain:"alarm-f3202.firebaseapp.com",
+  databaseURL:"https://alarm-f3202-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId:"alarm-f3202",
+  storageBucket:"alarm-f3202.appspot.com",
+  messagingSenderId:"968337710801",
+  appId:"1:968337710801:web:3ada61fd08ae7944952ff0"
+};
+
+const $=id=>document.getElementById(id);
+const toastMessage=message=>{
+  const t=$("toast");t.textContent=message;t.classList.add("show");
+  clearTimeout(toastMessage.timer);
+  toastMessage.timer=setTimeout(()=>t.classList.remove("show"),2400);
+};
+const safeText=(v,f="")=>typeof v==="string"?v:f;
+function safeUrl(value){
+  if(typeof value!=="string"||!value.trim())return "";
+  try{const u=new URL(value.trim(),location.href);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return ""}
+}
+function safeImage(value){
+  if(typeof value!=="string"||!value.trim())return "";
+  const v=value.trim();
+  if(/^data:image\/(?:jpeg|jpg|png|webp|gif);base64,[a-z0-9+/=\s]+$/i.test(v))return v;
+  return safeUrl(v);
+}
+function el(tag,cls,txt){
+  const e=document.createElement(tag);
+  if(cls)e.className=cls;
+  if(txt!==undefined)e.textContent=txt;
+  return e;
+}
+async function share(title,url){
+  try{
+    if(navigator.share)await navigator.share({title,text:"Discover this on BharatVerse!",url});
+    else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);toastMessage("Link copied!")}
+    else prompt("Copy this link",url);
+  }catch(e){if(e.name!=="AbortError")toastMessage("Unable to share link")}
+}
+$("shareStore").onclick=()=>share("BharatVerse",location.href);
+$("year").textContent=new Date().getFullYear();
+
+/* Navigation */
+function goTo(id){
+  $(id)?.scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.querySelectorAll("[data-target]").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll(".nav-item").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");goTo(b.dataset.target);
+  };
+});
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>goTo(b.dataset.go));
+
+/* Apps marketplace — existing RTDB path preserved */
+let allApps=[],selectedCategory="all";
+const grid=$("appGrid"),count=$("appCount");
+function showAppState(message){
+  grid.replaceChildren(el("div","empty",message));
+}
+function createAppCard(id,app){
+  const card=el("article","app-card");
+  const top=el("div","app-top");
+  const img=el("img","app-icon");
+  img.alt=safeText(app.appName,"App")+" icon";
+  img.loading="lazy";
+  const icon=safeImage(app.icon);
+  if(icon)img.src=icon;
+  img.onerror=()=>img.removeAttribute("src");
+  const info=el("div","app-info");
+  info.append(el("h3","",safeText(app.appName,"Unnamed App")));
+  info.append(el("span","app-category",safeText(app.category,"Other")));
+  top.append(img,info);card.append(top);
+  card.append(el("p","app-desc",safeText(app.description,"Discover this application on BharatVerse.")));
+  if(safeText(app.developer).trim()){
+    const d=el("p","app-desc","By "+app.developer);
+    d.style.minHeight="0";d.style.margin="0 0 10px";card.append(d);
+  }
+  const meta=[safeText(app.package),safeText(app.version)].filter(Boolean).join(" · ");
+  card.append(el("div","app-meta",meta||"Available on BharatVerse"));
+  const actions=el("div","app-actions");
+  const apk=safeUrl(app.apk);
+  const install=el(apk?"a":"button","action install",apk?"↓ Install":"Unavailable");
+  if(apk){install.href=apk;install.target="_blank";install.rel="noopener noreferrer"}
+  else{install.disabled=true;install.title="No valid APK download URL is available."}
+  const details=el("a","action details","Details");
+  details.href="app-details.html?id="+encodeURIComponent(id);
+  const shareBtn=el("button","action share","↗");
+  shareBtn.type="button";shareBtn.onclick=()=>share(app.appName||"BharatVerse App",new URL(details.href,location.href).href);
+  actions.append(install,details,shareBtn);card.append(actions);
+  return card;
+}
+function renderCategories(){
+  const vals=[...new Set(allApps.map(x=>safeText(x.app.category,"Other").trim()).filter(Boolean))].sort();
+  $("categories").replaceChildren();
+  const all=el("button","category","All Apps");all.dataset.category="all";
+  $("categories").append(all);
+  vals.forEach(v=>{const b=el("button","category",v);b.dataset.category=v;$("categories").append(b)});
+  if(selectedCategory!=="all"&&!vals.includes(selectedCategory))selectedCategory="all";
+  document.querySelectorAll("#categories button").forEach(b=>{
+    b.classList.toggle("active",b.dataset.category===selectedCategory);
+    b.onclick=()=>{
+      selectedCategory=b.dataset.category;
+      document.querySelectorAll("#categories button").forEach(x=>x.classList.toggle("active",x===b));
+      renderApps();
+    };
+  });
+}
+function renderApps(){
+  const q=$("searchInput").value.trim().toLowerCase();
+  let list=allApps.filter(({app})=>{
+    const cat=safeText(app.category,"Other");
+    const searchable=[app.appName,app.description,app.package,app.developer,cat].map(x=>safeText(x).toLowerCase()).join(" ");
+    return searchable.includes(q)&&(selectedCategory==="all"||cat===selectedCategory);
+  });
+  if($("sortSelect").value==="az")list.sort((a,b)=>safeText(a.app.appName).localeCompare(safeText(b.app.appName)));
+  if($("sortSelect").value==="za")list.sort((a,b)=>safeText(b.app.appName).localeCompare(safeText(a.app.appName)));
+  count.textContent=list.length+" Apps";grid.replaceChildren();
+  if(!list.length){showAppState("No apps found. Try another search or category.");return}
+  list.forEach(x=>grid.append(createAppCard(x.id,x.app)));
+}
+$("searchInput").oninput=renderApps;
+$("sortSelect").onchange=renderApps;
+try{
+  const app=initializeApp(firebaseConfig),db=getDatabase(app);
+  onValue(ref(db,"approvedApps"),snap=>{
+    const data=snap.val();
+    allApps=data?Object.entries(data).filter(([id,a])=>a&&typeof a==="object"&&typeof a.appName==="string"&&a.appName.trim()).map(([id,app])=>({id,app})):[];
+    renderCategories();renderApps();
+  },err=>{
+    console.error(err);showAppState("Unable to load apps. Check your connection or Firebase permissions.");
+    count.textContent="Unavailable";
+  });
+}catch(e){
+  console.error(e);showAppState("Firebase connection could not be initialized.");count.textContent="Unavailable";
+}
+
+/* Tools panel */
+const toolNames={
+  qr:"QR Scanner & Generator",calculator:"Calculator",unit:"Unit Converter",
+  age:"Age Calculator",percentage:"Percentage Calculator",timer:"Stopwatch",
+  text:"Text Converter",password:"Password Generator"
+};
+function openTool(name){
+  stopCamera();
+  $("toolPanel").hidden=false;
+  Object.keys(toolNames).forEach(k=>$(k+"Tool").hidden=k!==name);
+  $("toolTitle").textContent=toolNames[name];
+  $("toolPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>openTool(b.dataset.tool));
+$("closeTool").onclick=()=>{$("toolPanel").hidden=true;stopCamera()};
+let cameraStream=null,scanLoop=null;
+function stopCamera(){
+  if(scanLoop)cancelAnimationFrame(scanLoop);
+  scanLoop=null;
+  if(cameraStream)cameraStream.getTracks().forEach(t=>t.stop());
+  cameraStream=null;
+  if($("qrVideo")){$("qrVideo").pause();$("qrVideo").srcObject=null;$("qrVideo").hidden=true}
+}
+$("makeQR").onclick=()=>{
+  const value=$("qrText").value.trim(),out=$("qrOutput");
+  out.replaceChildren();
+  if(!value){toastMessage("Enter text or URL first");return}
+  if(!window.QRCode){toastMessage("QR generator library did not load");return}
+  new QRCode(out,{text:value,width:220,height:220,colorDark:"#172033",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});
+};
+$("downloadQR").onclick=()=>{
+  const img=$("qrOutput").querySelector("img");
+  const canvas=$("qrOutput").querySelector("canvas");
+  const url=img?.src||canvas?.toDataURL("image/png");
+  if(!url){toastMessage("Generate a QR code first");return}
+  const a=document.createElement("a");a.href=url;a.download="bharatverse-qr.png";a.click();
+};
+$("startScan").onclick=async()=>{
+  if(!("BarcodeDetector" in window)){ $("scanResult").textContent="QR scanning is not supported by this browser. Try a supported updated browser.";return}
+  try{
+    const detector=new BarcodeDetector({formats:["qr_code"]});
+    cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+    const video=$("qrVideo");video.srcObject=cameraStream;video.hidden=false;
+    await video.play();$("scanResult").textContent="Scanning... point the camera at a QR code.";
+    const scan=async()=>{
+      if(!cameraStream)return;
+      try{
+        const codes=await detector.detect(video);
+        if(codes.length){
+          $("scanResult").textContent="QR result: "+codes[0].rawValue;
+          stopCamera();return;
+        }
+      }catch(e){}
+      scanLoop=requestAnimationFrame(scan);
+    };
+    scan();
+  }catch(e){$("scanResult").textContent="Camera unavailable. Check camera permission and HTTPS connection."}
+};
+$("stopScan").onclick=()=>{stopCamera();$("scanResult").textContent="Scanner stopped."};
+
+/* Calculator — allow only arithmetic characters */
+$("calcRun").onclick=()=>{
+  const expression=$("calcDisplay").value.trim();
+  if(!expression){$("calcResult").textContent="Enter a calculation.";return}
+  if(!/^[0-9+\-*/().%\s]+$/.test(expression)){$("calcResult").textContent="Only numbers and arithmetic operators are allowed.";return}
+  try{
+    const result=Function('"use strict";return ('+expression.replace(/%/g,"/100")+")")();
+    $("calcResult").textContent=Number.isFinite(result)?"Result: "+result:"Invalid calculation";
+  }catch{$("calcResult").textContent="Please check your expression."}
+};
+$("calcClear").onclick=()=>{$("calcDisplay").value="";$("calcResult").textContent="Enter an expression to calculate."};
+
+/* Unit converter */
+const unitOptions={
+  length:{Meter:1,Kilometer:1000,Centimeter:.01,Millimeter:.001,Mile:1609.344,Foot:.3048,Inch:.0254},
+  weight:{Kilogram:1,Gram:.001,Milligram:.000001,Pound:.45359237,Ounce:.0283495},
+  temperature:{Celsius:"C",Fahrenheit:"F",Kelvin:"K"}
+};
+function populateUnits(){
+  const type=$("unitType").value,opts=Object.keys(unitOptions[type]);
+  ["unitFrom","unitTo"].forEach(id=>{
+    $(id).replaceChildren(...opts.map((name,i)=>{const o=document.createElement("option");o.value=name;o.textContent=name;return o}));
+  });
+  if(opts.length>1)$("unitTo").selectedIndex=1;
+}
+$("unitType").onchange=populateUnits;populateUnits();
+$("convertUnit").onclick=()=>{
+  const n=Number($("unitValue").value),type=$("unitType").value;
+  if($("unitValue").value.trim()===""||!Number.isFinite(n)){$("unitResult").textContent="Enter a valid number.";return}
+  const from=$("unitFrom").value,to=$("unitTo").value;
+  let result;
+  if(type==="temperature"){
+    let c=from==="Celsius"?n:from==="Fahrenheit"?(n-32)*5/9:n-273.15;
+    result=to==="Celsius"?c:to==="Fahrenheit"?c*9/5+32:c+273.15;
+  }else result=n*unitOptions[type][from]/unitOptions[type][to];
+  $("unitResult").textContent=n+" "+from+" = "+Number(result.toFixed(6))+" "+to;
+};
+
+/* Age calculator */
+$("birthDate").max=new Date().toISOString().slice(0,10);
+$("calculateAge").onclick=()=>{
+  const value=$("birthDate").value;
+  if(!value){$("ageResult").textContent="Select your birth date.";return}
+  const dob=new Date(value+"T00:00:00"),now=new Date();
+  if(dob>now){$("ageResult").textContent="Birth date cannot be in the future.";return}
+  let years=now.getFullYear()-dob.getFullYear();
+  let months=now.getMonth()-dob.getMonth();
+  let days=now.getDate()-dob.getDate();
+  if(days<0){months--;days+=new Date(now.getFullYear(),now.getMonth(),0).getDate()}
+  if(months<0){years--;months+=12}
+  $("ageResult").textContent=years+" years, "+months+" months and "+days+" days.";
+};
+
+/* Percentage calculator */
+$("calculatePercent").onclick=()=>{
+  const a=$("percentPart").value,b=$("percentTotal").value;
+  if(a===""||b===""||!Number.isFinite(Number(a))||!Number.isFinite(Number(b))){$("percentResult").textContent="Enter valid values.";return}
+  if(Number(b)===0){$("percentResult").textContent="Total cannot be zero.";return}
+  $("percentResult").textContent=Number(a)+" is "+(Number(a)/Number(b)*100).toFixed(2)+"% of "+Number(b)+".";
+};
+
+/* Stopwatch */
+let swStartTime=0,swElapsed=0,swInterval=null;
+function swDisplay(){
+  const ms=swElapsed+(swInterval?Date.now()-swStartTime:0);
+  const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
+  $("stopwatchDisplay").textContent=[h,m,sec].map(x=>String(x).padStart(2,"0")).join(":");
+}
+$("swStart").onclick=()=>{
+  if(swInterval)return;swStartTime=Date.now();swInterval=setInterval(swDisplay,250);
+};
+$("swPause").onclick=()=>{
+  if(!swInterval)return;swElapsed+=Date.now()-swStartTime;clearInterval(swInterval);swInterval=null;swDisplay();
+};
+$("swReset").onclick=()=>{
+  clearInterval(swInterval);swInterval=null;swElapsed=0;swDisplay();
+};
+
+/* Text converter */
+document.querySelectorAll("[data-case]").forEach(b=>{
+  b.onclick=()=>{
+    const t=$("textInput"),mode=b.dataset.case;
+    if(mode==="upper")t.value=t.value.toUpperCase();
+    if(mode==="lower")t.value=t.value.toLowerCase();
+    if(mode==="title")t.value=t.value.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+    if(mode==="clear")t.value="";
+  };
+});
+$("copyText").onclick=async()=>{
+  try{await navigator.clipboard.writeText($("textInput").value);toastMessage("Text copied")}
+  catch{toastMessage("Copy is not available in this browser")}
+};
+
+/* Password generator */
+$("generatePassword").onclick=()=>{
+  const len=Math.max(8,Math.min(64,Number($("passwordLength").value)||16));
+  const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*";
+  const bytes=new Uint32Array(len);crypto.getRandomValues(bytes);
+  $("passwordOutput").value=Array.from(bytes,x=>chars[x%chars.length]).join("");
+};
+$("copyPassword").onclick=async()=>{
+  if(!$("passwordOutput").value){toastMessage("Generate a password first");return}
+  try{await navigator.clipboard.writeText($("passwordOutput").value);toastMessage("Password copied")}
+  catch{toastMessage("Copy unavailable")}
+};
+
+/* Notes — local browser storage only */
+const NOTES_KEY="bharatverse_notes_v1";
+let notes=[],editingNote=null;
+try{notes=JSON.parse(localStorage.getItem(NOTES_KEY)||"[]");if(!Array.isArray(notes))notes=[]}catch{notes=[]}
+function saveNotes(){
+  try{localStorage.setItem(NOTES_KEY,JSON.stringify(notes));return true}
+  catch{toastMessage("Unable to save. Browser storage may be full.");return false}
+}
+function renderNotes(){
+  $("noteCount").textContent=notes.length+" Notes";
+  const list=$("noteList");list.replaceChildren();
+  if(!notes.length){list.append(el("div","empty","No notes yet. Create your first note above."));return}
+  notes.forEach(note=>{
+    const card=el("article","note");
+    card.append(el("h4","",note.title||"Untitled"));
+    card.append(el("p","",note.body||""));
+    const actions=el("div","note-actions");
+    const edit=el("button","","Edit");edit.onclick=()=>{
+      editingNote=note.id;$("noteTitle").value=note.title;$("noteBody").value=note.body;
+      $("noteFormTitle").textContent="Edit Note";$("saveNote").textContent="Update Note";$("cancelEdit").hidden=false;
+      $("noteTitle").focus();
+    };
+    const del=el("button","","Delete");del.onclick=()=>{
+      if(!confirm("Delete this note?"))return;
+      notes=notes.filter(n=>n.id!==note.id);saveNotes();renderNotes();
+      if(editingNote===note.id)resetNoteForm();
+    };
+    actions.append(edit,del);card.append(actions);list.append(card);
+  });
+}
+function resetNoteForm(){
+  editingNote=null;$("noteTitle").value="";$("noteBody").value="";
+  $("noteFormTitle").textContent="Create a Note";$("saveNote").textContent="Save Note";$("cancelEdit").hidden=true;
+}
+$("saveNote").onclick=()=>{
+  const title=$("noteTitle").value.trim(),body=$("noteBody").value.trim();
+  if(!title&&!body){toastMessage("Write a title or note first");return}
+  if(editingNote){
+    const n=notes.find(x=>x.id===editingNote);if(n){n.title=title;n.body=body;n.updated=Date.now()}
+  }else notes.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2),title,body,created:Date.now()});
+  if(saveNotes()){resetNoteForm();renderNotes();toastMessage("Note saved")}
+};
+$("cancelEdit").onclick=resetNoteForm;
+renderNotes();
+
+/* Games */
+let currentGame="";
+function openGame(name){
+  currentGame=name;$("gamePanel").hidden=false;
+  ["ttt","snake","2048","memory"].forEach(k=>$(k+"Game").hidden=k!==name);
+  $("gameTitle").textContent={ttt:"Tic Tac Toe",snake:"Snake Game","2048":"2048 Puzzle",memory:"Memory Match"}[name];
+  if(name==="ttt")initTTT();
+  if(name==="snake")drawSnake();
+  if(name==="2048")newPuzzle();
+  if(name==="memory")newMemory();
+  $("gamePanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.querySelectorAll("[data-game]").forEach(b=>b.onclick=()=>openGame(b.dataset.game));
+$("closeGame").onclick=()=>{
+  $("gamePanel").hidden=true;stopSnake();currentGame="";
+};
+
+/* Tic Tac Toe */
+let tttCells=[],tttTurn="X",tttOver=false;
+function initTTT(){
+  tttCells=Array(9).fill("");tttTurn="X";tttOver=false;
+  $("tttStatus").textContent="X's turn";const board=$("tttBoard");board.replaceChildren();
+  tttCells.forEach((_,i)=>{
+    const b=el("button","game-cell","");b.onclick=()=>tttMove(i);board.append(b);
+  });
+}
+function tttMove(i){
+  if(tttOver||tttCells[i])return;
+  tttCells[i]=tttTurn;
+  $("tttBoard").children[i].textContent=tttTurn;
+  const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const win=wins.find(line=>line.every(x=>tttCells[x]===tttTurn));
+  if(win){tttOver=true;$("tttStatus").textContent=tttTurn+" wins!";return}
+  if(tttCells.every(Boolean)){tttOver=true;$("tttStatus").textContent="It's a draw!";return}
+  tttTurn=tttTurn==="X"?"O":"X";$("tttStatus").textContent=tttTurn+"'s turn";
+}
+$("tttReset").onclick=initTTT;
+
+/* Snake */
+const snakeCanvas=$("snakeCanvas"),ctx=snakeCanvas.getContext("2d");
+const cell=17,tiles=20;
+let snake=[],food={},snakeDir={x:1,y:0},nextDir={x:1,y:0},snakeTimer=null,snakeScore=0;
+function placeFood(){
+  do{food={x:Math.floor(Math.random()*tiles),y:Math.floor(Math.random()*tiles)}}
+  while(snake.some(p=>p.x===food.x&&p.y===food.y));
+}
+function drawSnake(){
+  ctx.clearRect(0,0,340,340);
+  ctx.fillStyle="#15243a";ctx.fillRect(0,0,340,340);
+  ctx.fillStyle="#ff795c";ctx.fillRect(food.x*cell,food.y*cell,cell-2,cell-2);
+  snake.forEach((p,i)=>{
+    ctx.fillStyle=i?"#71d7ad":"#ffffff";
+    ctx.fillRect(p.x*cell,p.y*cell,cell-2,cell-2);
+  });
+}
+function stopSnake(){clearInterval(snakeTimer);snakeTimer=null}
+function startSnake(){
+  stopSnake();snake=[{x:8,y:10},{x:7,y:10},{x:6,y:10}];
+  snakeDir={x:1,y:0};nextDir={x:1,y:0};snakeScore=0;
+  $("snakeStatus").textContent="Score: 0";placeFood();drawSnake();
+  snakeTimer=setInterval(()=>{
+    snakeDir=nextDir;
+    const head={x:snake[0].x+snakeDir.x,y:snake[0].y+snakeDir.y};
+    const ate=head.x===food.x&&head.y===food.y;
+    if(head.x<0||head.y<0||head.x>=tiles||head.y>=tiles||
+      snake.some((p,i)=>i<(ate?snake.length:snake.length-1)&&p.x===head.x&&p.y===head.y)){
+      stopSnake();$("snakeStatus").textContent="Game over! Score: "+snakeScore;return;
+    }
+    snake.unshift(head);
+    if(ate){snakeScore++;$("snakeStatus").textContent="Score: "+snakeScore;placeFood()}
+    else snake.pop();
+    drawSnake();
+  },125);
+}
+function setSnakeDirection(d){
+  const dirs={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};
+  const v=dirs[d];if(!v)return;
+  if(v.x===-snakeDir.x&&v.y===-snakeDir.y)return;
+  nextDir=v;
+}
+$("snakeStart").onclick=startSnake;
+document.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>setSnakeDirection(b.dataset.dir));
+document.addEventListener("keydown",e=>{
+  if(currentGame!=="snake")return;
+  const map={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right"};
+  if(map[e.key]){e.preventDefault();setSnakeDirection(map[e.key])}
+});
+
+/* 2048 */
+let puzzle=[],puzzleScore=0;
+function newPuzzle(){
+  puzzle=Array(16).fill(0);puzzleScore=0;addTile();addTile();renderPuzzle();
+}
+function addTile(){
+  const empty=puzzle.map((v,i)=>v===0?i:-1).filter(i=>i>=0);
+  if(!empty.length)return;
+  const i=empty[Math.floor(Math.random()*empty.length)];puzzle[i]=Math.random()<.9?2:4;
+}
+function renderPuzzle(){
+  $("puzzleStatus").textContent="Score: "+puzzleScore;
+  const board=$("puzzleBoard");board.replaceChildren();
+  puzzle.forEach(v=>{
+    const c=el("div","number-cell",v?v.toString():"");
+    if(v)c.style.background=v>=128?"#f2a65a":v>=32?"#f7c979":"#e9edf5";
+    board.append(c);
+  });
+}
+function movePuzzle(direction){
+  const before=puzzle.join(",");
+  for(let line=0;line<4;line++){
+    let ids=[];
+    for(let j=0;j<4;j++){
+      let r=direction==="left"||direction==="right"?line:j;
+      let c=direction==="left"||direction==="right"?j:line;
+      if(direction==="right"||direction==="down"){r=direction==="right"?line: j;c=direction==="right"?3-j:line}
+      if(direction==="up"){r=j;c=line}
+      ids.push(r*4+c);
+    }
+    let vals=ids.map(i=>puzzle[i]).filter(Boolean),out=[];
+    for(let j=0;j<vals.length;j++){
+      if(vals[j]===vals[j+1]){out.push(vals[j]*2);puzzleScore+=vals[j]*2;j++}
+      else out.push(vals[j]);
+    }
+    ids.forEach((id,j)=>puzzle[id]=out[j]||0);
+  }
+  if(before!==puzzle.join(",")){addTile();renderPuzzle()}
+}
+$("puzzleReset").onclick=newPuzzle;
+
+/* Memory match */
+let memoryValues=[],memoryOpen=[],memoryMatched=[],memoryLock=false;
+function newMemory(){
+  memoryValues=["🍎","🚀","🌈","🎮","⭐","🎵","⚽","🐱"];
+  memoryValues=[...memoryValues,...memoryValues].sort(()=>Math.random()-.5);
+  memoryOpen=[];memoryMatched=[];memoryLock=false;renderMemory();
+  $("memoryStatus").textContent="Find all 8 matching pairs.";
+}
+function renderMemory(){
+  const board=$("memoryBoard");board.replaceChildren();
+  memoryValues.forEach((v,i)=>{
+    const b=el("button","memory-cell",memoryOpen.includes(i)||memoryMatched.includes(i)?v:"?");
+    if(memoryOpen.includes(i)||memoryMatched.includes(i))b.classList.add("open");
+    b.disabled=memoryMatched.includes(i);b.onclick=()=>flipMemory(i);board.append(b);
+  });
+}
+function flipMemory(i){
+  if(memoryLock||memoryOpen.includes(i)||memoryMatched.includes(i))return;
+  memoryOpen.push(i);renderMemory();
+  if(memoryOpen.length===2){
+    memoryLock=true;
+    const [a,b]=memoryOpen;
+    if(memoryValues[a]===memoryValues[b]){
+      memoryMatched.push(a,b);memoryOpen=[];memoryLock=false;renderMemory();
+      if(memoryMatched.length===16)$("memoryStatus").textContent="Congratulations! All pairs matched.";
+      else $("memoryStatus").textContent=(memoryMatched.length/2)+" of 8 pairs matched.";
+    }else{
+      setTimeout(()=>{memoryOpen=[];memoryLock=false;renderMemory()},750);
+    }
+  }
+}
+$("memoryReset").onclick=newMemory;
+
+/* 2048 keyboard and touch support */
+document.addEventListener("keydown",e=>{
+  if(currentGame!=="2048")return;
+  const map={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"};
+  if(map[e.key]){e.preventDefault();movePuzzle(map[e.key])}
+});
+let touchStart=null;
+$("puzzleBoard").addEventListener("touchstart",e=>{
+  const t=e.changedTouches[0];touchStart={x:t.clientX,y:t.clientY};
+},{passive:true});
+$("puzzleBoard").addEventListener("touchend",e=>{
+  if(!touchStart)return;
+  const t=e.changedTouches[0],dx=t.clientX-touchStart.x,dy=t.clientY-touchStart.y;
+  if(Math.max(Math.abs(dx),Math.abs(dy))>25){
+    movePuzzle(Math.abs(dx)>Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up"));
+  }
+  touchStart=null;
+},{passive:true});
+
+/* Initial status */
+showAppState("Loading approved apps from BharatVerse...");
+</script>
+</body>
+</html>
