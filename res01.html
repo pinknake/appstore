@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f7fb">
+<title>ResumeCraft - Professional Resume Builder</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fb;color:#182238;font-family:Arial,sans-serif}
+header{background:white;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e2e7f0;position:sticky;top:0;z-index:5}
+.logo{font-size:22px;font-weight:800;color:#315eea}
+button{cursor:pointer;border:0;border-radius:8px;padding:10px 14px;font-weight:700}
+.primary{background:#315eea;color:white}
+.secondary{background:#eaf0ff;color:#315eea}
+.container{max-width:1400px;margin:auto;padding:25px}
+h1{margin-bottom:5px}
+.sub{color:#68748a;margin-top:0}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.panel{background:white;border:1px solid #e3e8f0;border-radius:13px;padding:20px;margin-bottom:15px}
+.panel h2{font-size:18px;margin-top:0}
+input,textarea{width:100%;padding:11px;border:1px solid #dce2eb;border-radius:7px;margin:6px 0 13px;font:inherit}
+textarea{min-height:85px;resize:vertical}
+label{font-size:13px;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{background:#f8faff;padding:13px;border:1px solid #e1e7f1;border-radius:9px;margin:12px 0}
+.item button{background:#ffebeb;color:#c33}
+.add{width:100%;background:#eaf0ff;color:#315eea}
+.preview{background:white;padding:35px;min-height:850px;box-shadow:0 5px 25px #00000010}
+.preview h1{font-size:29px;margin:0}
+.preview h3{color:#315eea;border-bottom:1px solid #dce3f0;padding-bottom:6px;margin-top:23px;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+.preview p,.preview li{font-size:13px;line-height:1.6;white-space:pre-line}
+.role{color:#315eea;font-weight:bold;margin:8px 0}
+.contact{font-size:12px;color:#657187;border-bottom:2px solid #315eea;padding-bottom:14px}
+.entry{margin:12px 0}
+.entry strong{font-size:14px}
+.entry small{display:block;color:#68748a;margin:4px 0}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+footer{text-align:center;color:#758096;font-size:12px;padding:20px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.container{padding:14px}.preview{padding:23px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}header{padding:12px}.preview{padding:18px}}
+@media print{
+body{background:white}
+header,.editor,.intro,.toolbar,footer{display:none!important}
+.container{padding:0}
+.layout{display:block}
+.preview{box-shadow:none;padding:12mm;min-height:0}
+@page{size:A4;margin:0}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">✦ ResumeCraft</div>
+<div>
+<button class="secondary" onclick="resetResume()">Reset</button>
+<button class="primary" onclick="window.print()">Export PDF ↗</button>
+</div>
+</header>
+
+<div class="container">
+<div class="intro">
+<h1>Build Your Professional Resume</h1>
+<p class="sub">Create, customize and download your resume.</p>
+</div>
+
+<div class="layout">
+
+<div class="editor">
+
+<div class="panel">
+<h2>👤 Personal Information</h2>
+<label>Full Name</label>
+<input id="name" placeholder="Your full name">
+
+<label>Professional Title</label>
+<input id="role" placeholder="Web Developer">
+
+<div class="grid">
+<div><label>Email</label><input id="email" placeholder="email@example.com"></div>
+<div><label>Phone</label><input id="phone" placeholder="+91 9876543210"></div>
+</div>
+<label>Location</label>
+<input id="location" placeholder="City, State, Country">
+
+<label>LinkedIn / Portfolio</label>
+<input id="link" placeholder="Your profile link">
+</div>
+
+<div class="panel">
+<h2>📝 Professional Summary</h2>
+<textarea id="summary" placeholder="Write a short professional introduction..."></textarea>
+</div>
+
+<div class="panel">
+<h2>💼 Work Experience</h2>
+<div id="experience"></div>
+<button class="add" onclick="addItem('experience')">+ Add Experience</button>
+</div>
+
+<div class="panel">
+<h2>🎓 Education</h2>
+<div id="education"></div>
+<button class="add" onclick="addItem('education')">+ Add Education</button>
+</div>
+
+<div class="panel">
+<h2>⚡ Skills & Languages</h2>
+<label>Skills (comma separated)</label>
+<textarea id="skills" placeholder="HTML, CSS, JavaScript..."></textarea>
+<label>Languages</label>
+<input id="languages" placeholder="English, Hindi">
+</div>
+
+<div class="panel">
+<h2>🏆 Additional Information</h2>
+<label>Projects</label>
+<textarea id="projects" placeholder="Your projects..."></textarea>
+<label>Certifications</label>
+<textarea id="certifications" placeholder="Your certifications..."></textarea>
+<label>Achievements</label>
+<textarea id="achievements" placeholder="Your achievements..."></textarea>
+</div>
+
+</div>
+
+<div>
+<div class="toolbar">
+<button class="secondary" onclick="setColor('#315eea')">Blue</button>
+<button class="secondary" onclick="setColor('#148064')">Green</button>
+<button class="secondary" onclick="setColor('#7046bd')">Purple</button>
+<button class="secondary" onclick="setColor('#27364d')">Navy</button>
+<button class="primary" onclick="window.print()">Download PDF</button>
+</div>
+
+<div class="preview" id="preview">
+<h1 id="p-name">Your Name</h1>
+<div class="role" id="p-role">Professional Title</div>
+<div class="contact" id="p-contact">Email · Phone · Location · Portfolio</div>
+
+<h3>Professional Summary</h3>
+<p id="p-summary">Your professional summary will appear here.</p>
+
+<h3>Work Experience</h3>
+<div id="p-experience"></div>
+
+<h3>Education</h3>
+<div id="p-education"></div>
+
+<h3>Skills</h3>
+<p id="p-skills"></p>
+
+<h3>Languages</h3>
+<p id="p-languages"></p>
+
+<h3>Projects</h3>
+<p id="p-projects"></p>
+
+<h3>Certifications</h3>
+<p id="p-certifications"></p>
+
+<h3>Achievements</h3>
+<p id="p-achievements"></p>
+</div>
+</div>
+
+</div>
+</div>
+
+<footer>ResumeCraft © 2026 | Professional Resume Builder</footer>
+
+<script>
+const fields=[
+'name','role','email','phone','location','link',
+'summary','skills','languages','projects',
+'certifications','achievements'
+];
+
+let records={experience:[],education:[]};
+let color='#315eea';
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;',
+'"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+function save(){
+let data={};
+fields.forEach(id=>data[id]=document.getElementById(id).value);
+data.records=records;
+data.color=color;
+localStorage.setItem('resumecraft',JSON.stringify(data));
+}
+
+function load(){
+try{
+let d=JSON.parse(localStorage.getItem('resumecraft'));
+if(!d)return;
+fields.forEach(id=>{
+document.getElementById(id).value=d[id]||'';
+});
+records=d.records||{experience:[],education:[]};
+color=d.color||color;
+}catch(e){}
+}
+
+function addItem(type){
+records[type].push({title:'',company:'',dates:'',details:''});
+renderRecords();
+update();
+}
+
+function removeItem(type,index){
+records[type].splice(index,1);
+renderRecords();
+update();
+}
+
+function renderRecords(){
+['experience','education'].forEach(type=>{
+let root=document.getElementById(type);
+root.innerHTML='';
+records[type].forEach((item,i)=>{
+let box=document.createElement('div');
+box.className='item';
+box.innerHTML=`
+<label>${type==='experience'?'Job Title':'Degree / Qualification'}</label>
+<input data-type="${type}" data-i="${i}" data-field="title" value="${escapeHTML(item.title)}">
+<label>${type==='experience'?'Company':'Institution'}</label>
+<input data-type="${type}" data-i="${i}" data-field="company" value="${escapeHTML(item.company)}">
+<label>Dates</label>
+<input data-type="${type}" data-i="${i}" data-field="dates" value="${escapeHTML(item.dates)}">
+<label>Details</label>
+<textarea data-type="${type}" data-i="${i}" data-field="details">${escapeHTML(item.details)}</textarea>
+<button onclick="removeItem('${type}',${i})">Remove</button>`;
+root.appendChild(box);
+});
+});
+}
+
+function update(){
+fields.forEach(id=>{
+let value=document.getElementById(id).value;
+let target=document.getElementById('p-'+id);
+if(target)target.textContent=value;
+});
+
+document.getElementById('p-name').textContent=
+document.getElementById('name').value||'Your Name';
+
+document.getElementById('p-role').textContent=
+document.getElementById('role').value||'Professional Title';
+
+let contact=['email','phone','location','link']
+.map(id=>document.getElementById(id).value)
+.filter(Boolean).map(escapeHTML).join(' · ');
+
+document.getElementById('p-contact').innerHTML=
+contact||'Email · Phone · Location · Portfolio';
+
+['experience','education'].forEach(type=>{
+let target=document.getElementById('p-'+type);
+target.innerHTML=records[type].map(item=>`
+<div class="entry">
+<strong>${escapeHTML(item.title)}</strong>
+<small>${escapeHTML(item.company)} · ${escapeHTML(item.dates)}</small>
+<p>${escapeHTML(item.details)}</p>
+</div>`).join('');
+});
+
+['summary','skills','languages','projects','certifications','achievements'].forEach(id=>{
+let target=document.getElementById('p-'+id);
+if(target)target.textContent=document.getElementById(id).value;
+});
+
+document.querySelectorAll('.preview h3').forEach(h=>h.style.color=color);
+document.querySelector('.preview .role').style.color=color;
+document.querySelector('.preview .contact').style.borderColor=color;
+
+save();
+}
+
+document.addEventListener('input',e=>{
+if(e.target.dataset.type){
+let {type,i,field}=e.target.dataset;
+records[type][Number(i)][field]=e.target.value;
+update();
+}else if(fields.includes(e.target.id)){
+update();
+}
+});
+
+function setColor(c){
+color=c;
+update();
+}
+
+function resetResume(){
+if(!confirm('Are you sure you want to clear all resume information?'))return;
+localStorage.removeItem('resumecraft');
+fields.forEach(id=>document.getElementById(id).value='');
+records={experience:[],education:[]};
+renderRecords();
+update();
+}
+
+load();
+renderRecords();
+update();
+</script>
+</body>
+</html>
