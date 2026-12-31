@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f8fc">
+<meta name="description" content="ResumeCraft by Saggu Labs — create a beautiful professional resume in minutes.">
+<title>ResumeCraft — Build Your Future</title>
+<style>
+:root{--bg:#f5f7fb;--surface:#fff;--ink:#172033;--muted:#68738a;--line:#e4e9f2;--brand:#315be8;--brand2:#6b7ff2;--soft:#edf1ff;--good:#13845b;--shadow:0 14px 40px rgba(24,39,75,.08);--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1380px)/2));position:sticky;top:0;z-index:20}.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;letter-spacing:-.5px}.logo{height:37px;width:37px;border-radius:12px;background:linear-gradient(135deg,#315be8,#8b69ef);color:#fff;display:grid;place-items:center;font-weight:900}.brand small{display:block;font-size:10px;letter-spacing:1.5px;color:var(--muted);font-weight:700;margin-top:-4px}.top-actions{display:flex;gap:9px;align-items:center}.btn{border:0;border-radius:11px;padding:10px 15px;background:var(--brand);color:#fff;font-weight:700;box-shadow:0 5px 12px rgba(49,91,232,.16)}.btn:hover{filter:brightness(.96)}.btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}.btn.soft{background:var(--soft);color:var(--brand);box-shadow:none}.btn.small{padding:7px 11px;font-size:13px}.hero{max-width:1380px;margin:28px auto 22px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.7px;color:var(--brand);text-transform:uppercase}.hero h1{font-size:clamp(25px,3vw,36px);line-height:1.15;margin:6px 0 7px;letter-spacing:-1.2px}.hero p{margin:0;color:var(--muted)}.save-state{font-size:12px;color:var(--good);font-weight:700}.workspace{max-width:1380px;margin:auto;padding:0 22px 40px;display:grid;grid-template-columns:minmax(330px, .92fr) minmax(440px,1.08fr);gap:20px;align-items:start}.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.panel-head h2{font-size:16px;margin:0}.form-scroll{padding:18px 20px 24px;max-height:calc(100vh - 190px);overflow:auto}.section{border-bottom:1px solid var(--line);padding:0 0 18px;margin-bottom:18px}.section:last-child{border:0;margin:0}.section-title{display:flex;align-items:center;justify-content:space-between;margin:0 0 13px;font-size:14px;font-weight:800}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{min-width:0}.field.full{grid-column:1/-1}.field label{display:block;font-size:11px;color:var(--muted);font-weight:750;margin:0 0 5px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:#fbfcff;border-radius:10px;padding:10px 11px;outline:none;color:var(--ink);min-width:0}.field input:focus,.field textarea:focus,.field select:focus{border-color:#91a6ff;box-shadow:0 0 0 3px #315be814}.field textarea{min-height:76px;resize:vertical}.repeat-card{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#fcfdff}.repeat-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:750;font-size:12px}.remove{border:0;background:#fff0f0;color:#c33;border-radius:8px;padding:5px 8px;font-size:11px}.add{border:1px dashed #aebcf3;color:var(--brand);background:#f7f8ff;width:100%;border-radius:10px;padding:9px;font-weight:750}.photo-row{display:flex;gap:12px;align-items:center}.avatar{width:58px;height:58px;border-radius:14px;background:#eef1f8;object-fit:cover;display:grid;place-items:center;color:#8993a8;font-size:22px}.photo-row input{font-size:12px}.template-row{display:flex;gap:8px;flex-wrap:wrap}.template{border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:#fff;font-size:12px;font-weight:750;color:var(--muted)}.template.active{border-color:var(--brand);background:var(--soft);color:var(--brand)}.preview-panel{position:sticky;top:88px}.preview-tools{display:flex;align-items:center;gap:7px}.paper-wrap{padding:20px;background:#e9edf5;min-height:700px;overflow:auto}.resume{width:min(100%,760px);min-height:980px;margin:auto;background:#fff;box-shadow:0 8px 30px #24324b1c;color:#202b3d;display:grid;grid-template-columns:1fr;font-family:Arial,sans-serif}.resume.modern{grid-template-columns:245px 1fr}.resume.classic{font-family:Georgia,serif}.resume.minimal{font-family:Arial,sans-serif}.resume.creative .resume-head{background:#263b68}.resume-side{background:#f0f3fb;padding:34px 24px}.resume.modern .resume-side{background:#23375e;color:#fff}.resume-main{padding:38px 38px}.resume-head{padding:35px 38px 25px;border-bottom:3px solid #315be8}.resume.modern .resume-head{display:none}.resume-name{font-size:31px;line-height:1.1;font-weight:800;letter-spacing:-.7px;margin:0 0 6px}.resume-role{color:#315be8;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase}.resume.modern .resume-side .resume-name{font-size:25px;color:#fff;overflow-wrap:anywhere}.resume.modern .resume-side .resume-role{color:#aebfff}.resume-contact{display:flex;flex-wrap:wrap;gap:7px 16px;margin-top:16px;font-size:11px;color:#5d6879}.resume.modern .resume-contact{display:block;color:#d9e1f5}.resume-contact span{display:block;margin:5px 0}.r-section{margin:0 0 24px}.r-title{font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#315be8;border-bottom:1px solid #dce3f2;padding-bottom:7px;margin:0 0 12px}.resume.modern .r-title{color:#aebfff;border-color:#ffffff45}.r-section p{font-size:12px;line-height:1.65;margin:0 0 8px;color:inherit;white-space:pre-line}.r-item{margin:0 0 14px}.r-item h4{font-size:13px;margin:0 0 3px}.r-meta{font-size:10px;color:#778197;margin-bottom:5px}.resume.modern .r-meta{color:#c3cee5}.r-bullets{font-size:11px;line-height:1.6;white-space:pre-line}.skill-list{display:flex;flex-wrap:wrap;gap:6px}.skill{background:#edf1ff;color:#294dc2;border-radius:5px;padding:4px 7px;font-size:10px;font-weight:700}.resume.modern .skill{background:#ffffff20;color:#fff}.resume-photo{width:104px;height:104px;border-radius:50%;object-fit:cover;border:4px solid #fff;margin-bottom:18px}.resume.modern .resume-photo{border-color:#ffffff55}.resume.modern .resume-side .r-section{margin-bottom:23px}.resume.modern .resume-side .r-section p{color:#e0e6f4}.resume.modern .resume-side .r-title{font-size:11px}.empty-hint{color:#8993a6;text-align:center;padding:25px;font-size:12px}.footer{text-align:center;color:#8a93a5;font-size:11px;padding:0 15px 25px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#172033;color:#fff;padding:11px 16px;border-radius:10px;box-shadow:var(--shadow);z-index:40;display:none;font-size:13px}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.preview-panel{position:static}.form-scroll{max-height:none}.hero{margin-top:20px}.paper-wrap{padding:12px}.resume{min-height:850px}.topbar{height:62px}.preview-panel{order:2}.editor-panel{order:1}}
+@media(max-width:560px){.topbar{padding:0 13px}.brand{font-size:17px}.top-actions .btn{padding:8px 10px;font-size:12px}.hero{padding:0 15px;align-items:flex-start;flex-direction:column}.workspace{padding:0 12px 28px;gap:13px}.panel-head{padding:14px}.form-scroll{padding:14px}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.paper-wrap{padding:8px}.resume{width:650px;transform-origin:top left}.preview-panel{overflow:hidden}.preview-panel .paper-wrap{overflow-x:auto}.preview-tools .btn{padding:7px 9px;font-size:11px}.resume.modern{grid-template-columns:210px 1fr}}
+@media print{body{background:#fff}.topbar,.hero,.editor-panel,.panel-head,.footer,.preview-tools{display:none!important}.workspace{display:block;padding:0;margin:0}.preview-panel{position:static;border:0;box-shadow:none}.paper-wrap{padding:0;background:#fff;overflow:visible}.resume{width:100%;min-height:0;box-shadow:none;page-break-inside:avoid}.resume.modern{grid-template-columns:230px 1fr}@page{size:A4;margin:0}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">R</div><div>ResumeCraft<small>BY SAGGU LABS</small></div></div>
+  <div class="top-actions"><span class="save-state" id="saveState">● Saved on this device</span><button class="btn secondary small" id="resetBtn">New resume</button><button class="btn small" id="downloadTop">Download PDF</button></div>
+</header>
+<section class="hero">
+  <div><div class="eyebrow">Your next chapter starts here</div><h1>Create a resume that opens doors.</h1><p>Fill in your details, choose a style and download a polished resume.</p></div>
+  <div class="save-state">✓ No account required · Your data stays on this device</div>
+</section>
+<main class="workspace">
+<section class="panel editor-panel">
+ <div class="panel-head"><h2>Resume details</h2><span class="eyebrow">STEP BY STEP</span></div>
+ <div class="form-scroll">
+  <div class="section">
+   <div class="section-title">Choose a template</div>
+   <div class="template-row">
+    <button class="template active" data-template="modern">Modern</button><button class="template" data-template="classic">Classic</button><button class="template" data-template="minimal">Minimal</button><button class="template" data-template="creative">Creative</button>
+   </div>
+  </div>
+  <div class="section">
+   <div class="section-title">Personal information</div>
+   <div class="photo-row" style="margin-bottom:13px"><img class="avatar" id="photoThumb" alt="Profile preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect width='100%25' height='100%25' rx='12' fill='%23eef1f8'/%3E%3Ctext x='50%25' y='57%25' text-anchor='middle' font-size='25' fill='%23909bb0'%3E+%3C/text%3E%3C/svg%3E"><div><label class="field label">Profile photo (optional)</label><input type="file" id="photoInput" accept="image/*"><button class="remove" id="removePhoto" type="button">Remove photo</button></div></div>
+   <div class="fields">
+    <div class="field"><label>Full name</label><input id="name" placeholder="e.g. Ankush Sharma"></div>
+    <div class="field"><label>Professional title</label><input id="role" placeholder="e.g. Web Developer"></div>
+    <div class="field"><label>Email</label><input id="email" type="email" placeholder="you@example.com"></div>
+    <div class="field"><label>Phone</label><input id="phone" placeholder="+91 98765 43210"></div>
+    <div class="field"><label>City / Location</label><input id="location" placeholder="City, State"></div>
+    <div class="field"><label>Website / LinkedIn</label><input id="website" placeholder="linkedin.com/in/you"></div>
+    <div class="field full"><label>Professional summary</label><textarea id="summary" placeholder="Write 2–4 lines about your experience, strengths and career goals."></textarea></div>
+   </div>
+  </div>
+  <div class="section">
+   <div class="section-title">Work experience <button class="btn soft small" id="addExperience">+ Add</button></div><div id="experienceList"></div>
+  </div>
+  <div class="section">
+   <div class="section-title">Education <button class="btn soft small" id="addEducation">+ Add</button></div><div id="educationList"></div>
+  </div>
+  <div class="section">
+   <div class="section-title">Skills</div><div class="field"><label>Separate skills with commas</label><textarea id="skills" placeholder="HTML, CSS, JavaScript, Communication, Teamwork"></textarea></div>
+  </div>
+  <div class="section">
+   <div class="section-title">Projects <button class="btn soft small" id="addProject">+ Add</button></div><div id="projectList"></div>
+  </div>
+  <div class="section">
+   <div class="section-title">Achievements & certifications</div><div class="field"><label>One item per line</label><textarea id="achievements" placeholder="Google UX Design Certificate&#10;Employee of the Month"></textarea></div>
+  </div>
+  <div class="section">
+   <div class="section-title">Languages</div><div class="field"><label>Separate languages with commas</label><input id="languages" placeholder="English, Hindi"></div>
+  </div>
+  <button class="btn" style="width:100%" id="downloadBtn">Download resume as PDF</button>
+ </div>
+</section>
+<section class="panel preview-panel">
+ <div class="panel-head"><h2>Live preview</h2><div class="preview-tools"><button class="btn secondary small" id="printBtn">Print</button><button class="btn small" id="downloadPreview">PDF</button></div></div>
+ <div class="paper-wrap"><article class="resume modern" id="resumePreview"></article></div>
+</section>
+</main>
+<div class="footer">ResumeCraft · A Saggu Labs project · Your information is stored locally in your browser.</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+let template='modern',photoData='';
+let data={experience:[],education:[],projects:[]};
+const ids=['name','role','email','phone','location','website','summary','skills','achievements','languages'];
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function val(id){return $(id).value.trim()}
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').style.display='none',2400)}
+function itemCard(type,item={},i=0){
+ const fields=type==='experience'?[['title','Job title'],['company','Company'],['dates','Dates'],['details','Responsibilities / achievements']]:type==='education'?[['degree','Degree / qualification'],['school','School / university'],['dates','Dates'],['details','Details (optional)']]:[['title','Project name'],['link','Project link'],['details','What you built / achieved']];
+ return `<div class="repeat-card" data-type="${type}" data-index="${i}"><div class="repeat-head"><span>${type==='experience'?'Experience':type==='education'?'Education':'Project'} ${i+1}</span><button class="remove" type="button" data-remove="${type}" data-i="${i}">Remove</button></div><div class="fields">${fields.map(([k,l])=>`<div class="field ${k==='details'?'full':''}"><label>${l}</label>${k==='details'?`<textarea data-k="${k}" placeholder="${l}">${esc(item[k]||'')}</textarea>`:`<input data-k="${k}" value="${esc(item[k]||'')}" placeholder="${l}">`}</div>`).join('')}</div></div>`;
+}
+function renderLists(){for(const t of ['experience','education','projects']){$(t+'List').innerHTML=data[t].map((x,i)=>itemCard(t,x,i)).join('');}}
+function readLists(){for(const t of ['experience','education','projects']){data[t]=[...$(t+'List').querySelectorAll('.repeat-card')].map(card=>{let o={};card.querySelectorAll('[data-k]').forEach(el=>o[el.dataset.k]=el.value);return o;});}}
+function section(title,content){return content?`<section class="r-section"><h3 class="r-title">${title}</h3>${content}</section>`:''}
+function render(){
+ readLists();
+ const name=val('name')||'Your Name',role=val('role')||'Professional Title';
+ const contact=[val('email'),val('phone'),val('location'),val('website')].filter(Boolean);
+ const exp=data.experience.filter(x=>x.title||x.company).map(x=>`<div class="r-item"><h4>${esc(x.title||'Role')} ${x.company?'· '+esc(x.company):''}</h4><div class="r-meta">${esc(x.dates||'')}</div><div class="r-bullets">${esc(x.details||'')}</div></div>`).join('');
+ const edu=data.education.filter(x=>x.degree||x.school).map(x=>`<div class="r-item"><h4>${esc(x.degree||'Qualification')}</h4><div class="r-meta">${esc(x.school||'')} ${x.dates?'· '+esc(x.dates):''}</div><div class="r-bullets">${esc(x.details||'')}</div></div>`).join('');
+ const pro=data.projects.filter(x=>x.title||x.details).map(x=>`<div class="r-item"><h4>${esc(x.title||'Project')}</h4>${x.link?`<div class="r-meta">${esc(x.link)}</div>`:''}<div class="r-bullets">${esc(x.details||'')}</div></div>`).join('');
+ const skills=val('skills').split(',').map(x=>x.trim()).filter(Boolean).map(x=>`<span class="skill">${esc(x)}</span>`).join('');
+ const achievements=val('achievements').split('\n').map(x=>x.trim()).filter(Boolean).map(x=>`<p>• ${esc(x)}</p>`).join('');
+ const langs=val('languages').split(',').map(x=>x.trim()).filter(Boolean).join(' · ');
+ const photo=photoData?`<img class="resume-photo" src="${photoData}" alt="Profile photo">`:'';
+ const summary=val('summary')?`<p>${esc(val('summary'))}</p>`:'';
+ const head=`<header class="resume-head"><h1 class="resume-name">${esc(name)}</h1><div class="resume-role">${esc(role)}</div><div class="resume-contact">${contact.map(x=>`<span>${esc(x)}</span>`).join('')}</div></header>`;
+ const side=`<aside class="resume-side">${photo}<h1 class="resume-name">${esc(name)}</h1><div class="resume-role">${esc(role)}</div><div class="resume-contact">${contact.map(x=>`<span>${esc(x)}</span>`).join('')}</div>${section('Skills',`<div class="skill-list">${skills}</div>`)}${section('Languages',langs?`<p>${esc(langs)}</p>`:'')}</aside>`;
+ const main=`<div class="resume-main">${section('Profile',summary)}${section('Experience',exp)}${section('Education',edu)}${section('Projects',pro)}${section('Achievements & Certifications',achievements)}${template==='modern'?section('Skills',`<div class="skill-list">${skills}</div>`):''}</div>`;
+ $('resumePreview').className='resume '+template;
+ $('resumePreview').innerHTML=template==='modern'?side+main:head+`<div class="resume-main">${section('Profile',summary)}${section('Experience',exp)}${section('Education',edu)}${section('Skills',`<div class="skill-list">${skills}</div>`)}${section('Projects',pro)}${section('Achievements & Certifications',achievements)}${section('Languages',langs?`<p>${esc(langs)}</p>`:'')}</div>`;
+ save();
+}
+let saveTimer;
+function save(){clearTimeout(saveTimer);$('saveState').textContent='● Saving…';saveTimer=setTimeout(()=>{try{const obj={fields:Object.fromEntries(ids.map(id=>[id,$(id).value])),data,template,photoData};localStorage.setItem('resumecraft_v1',JSON.stringify(obj));$('saveState').textContent='● Saved on this device';}catch(e){$('saveState').textContent='● Storage full';}},250);}
+function load(){try{const o=JSON.parse(localStorage.getItem('resumecraft_v1')||'null');if(!o)return;ids.forEach(id=>{if(o.fields&&o.fields[id]!==undefined)$(id).value=o.fields[id]});data=o.data||data;template=o.template||'modern';photoData=o.photoData||'';if(photoData)$('photoThumb').src=photoData;}catch(e){}renderLists();document.querySelectorAll('.template').forEach(b=>b.classList.toggle('active',b.dataset.template===template));}
+function download(){render();window.print();}
+ids.forEach(id=>$(id).addEventListener('input',render));
+['experience','education','projects'].forEach(t=>$(t+'List').addEventListener('input',render));
+$('addExperience').onclick=()=>{readLists();data.experience.push({});renderLists();render()};
+$('addEducation').onclick=()=>{readLists();data.education.push({});renderLists();render()};
+$('addProject').onclick=()=>{readLists();data.projects.push({});renderLists();render()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(!b)return;readLists();data[b.dataset.remove].splice(+b.dataset.i,1);renderLists();render()});
+document.querySelectorAll('.template').forEach(b=>b.onclick=()=>{template=b.dataset.template;document.querySelectorAll('.template').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('photoInput').onchange=e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/'))return toast('Please choose an image file.');if(f.size>3*1024*1024)return toast('Please choose a photo under 3 MB.');const r=new FileReader();r.onload=()=>{photoData=r.result;$('photoThumb').src=photoData;render()};r.readAsDataURL(f)};
+$('removePhoto').onclick=()=>{photoData='';$('photoThumb').src='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="60" height="60"%3E%3Crect width="100%25" height="100%25" rx="12" fill="%23eef1f8"/%3E%3Ctext x="50%25" y="57%25" text-anchor="middle" font-size="25" fill="%23909bb0"%3E+%3C/text%3E%3C/svg%3E';$('photoInput').value='';render()};
+['downloadBtn','downloadTop','downloadPreview','printBtn'].forEach(id=>$(id).onclick=download);
+$('resetBtn').onclick=()=>{if(!confirm('Start a new resume? This clears the current resume saved in this browser.'))return;ids.forEach(id=>$(id).value='');data={experience:[],education:[],projects:[]};photoData='';template='modern';localStorage.removeItem('resumecraft_v1');renderLists();document.querySelectorAll('.template').forEach(b=>b.classList.toggle('active',b.dataset.template==='modern'));render();toast('A fresh resume is ready.')};
+load();render();
+</script>
+</body>
+</html>
